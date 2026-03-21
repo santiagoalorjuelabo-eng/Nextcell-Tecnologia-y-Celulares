@@ -1,396 +1,647 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Nextcell - Agenda tu cita para dispositivos Apple</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-    <style>
-        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Playfair+Display:wght@700&display=swap');
-       
-        :root {
-            --azul-oscuro: #001f3f;
-        }
-       
-        body {
-            font-family: 'Inter', sans-serif;
-        }
-       
-        .hero-bg {
-            background: linear-gradient(135deg, #001f3f 0%, #003366 100%);
-            position: relative;
-            overflow: hidden;
-        }
-       
-        .hero-bg::before {
-            content: '';
-            position: absolute;
-            top: 50%;
-            left: 50%;
-            transform: translate(-50%, -50%);
-            width: 800px;
-            height: 800px;
-            background: url('data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAIAAAACACAMAAAD04JH5AAAAGXRFWHRTb2Z0d2FyZQBBZG9iZSBJbWFnZVJlYWR5ccllPAAAAAZQTFRF////AAAAAAAAp8hHDwAAABhJREFUeNrszQERADAIwKD9/1n2E4YGBgbG/////wMAb/8AAQAAAAAAACH5BAEAAAAALAAAAAAQABAAAAIfjG+gq4jM3IFLJgpswNly/XkcBpIiVaInlLJr9FZWAQA7') center/contain no-repeat;
-            opacity: 0.08;
-            z-index: 1;
-            filter: blur(2px);
-        }
-       
-        .logo-glow {
-            text-shadow: 0 0 30px rgba(0, 191, 255, 0.8),
-                         0 0 60px rgba(0, 191, 255, 0.5);
-        }
-       
-        .card-hover {
-            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-        }
-       
-        .card-hover:hover {
-            transform: translateY(-15px) scale(1.03);
-            box-shadow: 0 25px 50px -12px rgb(0 31 63 / 0.4);
-        }
-       
-        .modal {
-            animation: modalPop 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
-        }
-       
-        @keyframes modalPop {
-            0% { transform: scale(0.6); opacity: 0; }
-            100% { transform: scale(1); opacity: 1; }
-        }
-       
-        .tail-text {
-            font-family: 'Playfair Display', serif;
-        }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nextcell – Tu próximo iPhone te espera</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#0a1628;--navy2:#0d1f3c;--blue:#1a3a6b;--mid:#1e4d8c;
+  --cyan:#00b4e6;--cyan2:#0090c0;--ice:#e8f4ff;
+  --white:#ffffff;--off:#f0f6ff;
+  --g100:#dce9f7;--g400:#6b8caa;--g600:#3d5a78;
+  --gold:#c9a96e;
+  --sh:0 4px 32px rgba(0,180,230,.15);
+  --shl:0 8px 48px rgba(0,180,230,.25);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'DM Sans',sans-serif;background:var(--navy);color:var(--white);overflow-x:hidden}
+::-webkit-scrollbar{width:6px}
+::-webkit-scrollbar-track{background:var(--navy)}
+::-webkit-scrollbar-thumb{background:var(--cyan);border-radius:3px}
 
-        #loading {
-            display: none;
-            position: absolute;
-            inset: 0;
-            background: rgba(0,0,0,0.5);
-            z-index: 100;
-            align-items: center;
-            justify-content: center;
-        }
-    </style>
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:200;background:rgba(10,22,40,.92);backdrop-filter:blur(20px);border-bottom:1px solid rgba(0,180,230,.15);display:flex;align-items:center;justify-content:space-between;padding:0 5vw;height:70px}
+.nav-brand{display:flex;align-items:center;gap:.75rem}
+.nav-logo{width:42px;height:42px;border-radius:50%;object-fit:cover;border:2px solid rgba(0,180,230,.4)}
+.nav-name{font-family:'Syne',sans-serif;font-size:1.25rem;font-weight:700;color:var(--white);letter-spacing:.04em}
+.nav-name span{color:var(--cyan)}
+nav ul{list-style:none;display:flex;gap:2rem}
+nav ul a{text-decoration:none;font-size:.78rem;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--g400);transition:color .2s}
+nav ul a:hover{color:var(--cyan)}
+.nav-cta{background:linear-gradient(135deg,var(--cyan),var(--cyan2));color:var(--navy)!important;padding:.45rem 1.2rem;border-radius:100px;font-weight:600!important}
+
+/* HERO */
+.hero{min-height:100vh;display:grid;grid-template-columns:1fr 1fr;align-items:center;padding:8rem 5vw 4rem;gap:3rem;position:relative;overflow:hidden;background:linear-gradient(135deg,var(--navy) 0%,var(--navy2) 50%,#0a1f3a 100%)}
+.hero-bg-logo{position:absolute;right:-5vw;top:50%;transform:translateY(-50%);width:55vw;max-width:700px;opacity:.055;pointer-events:none;filter:blur(1px)}
+.hero-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(0,180,230,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(0,180,230,.04) 1px,transparent 1px);background-size:60px 60px;pointer-events:none}
+.hero-glow{position:absolute;top:20%;left:40%;width:500px;height:500px;background:radial-gradient(circle,rgba(0,180,230,.1) 0%,transparent 70%);pointer-events:none}
+.hero-eyebrow{font-size:.72rem;letter-spacing:.25em;text-transform:uppercase;color:var(--cyan);font-weight:600;margin-bottom:1.2rem;display:flex;align-items:center;gap:.6rem}
+.hero-eyebrow::before{content:'';display:block;width:28px;height:2px;background:var(--cyan)}
+.hero h1{font-family:'Syne',sans-serif;font-size:clamp(2.8rem,5vw,5.2rem);font-weight:800;line-height:1.04;color:var(--white);margin-bottom:1.5rem}
+.hero h1 em{font-style:normal;background:linear-gradient(90deg,var(--cyan),#64d8ff);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.hero-sub{font-size:1rem;color:var(--g400);line-height:1.75;max-width:440px;margin-bottom:2.5rem}
+.hero-btns{display:flex;gap:1rem;flex-wrap:wrap}
+.trust-bar{display:flex;gap:2rem;margin-top:3rem;flex-wrap:wrap;padding-top:2rem;border-top:1px solid rgba(0,180,230,.1)}
+.trust-item{display:flex;align-items:center;gap:.5rem;font-size:.8rem;color:var(--g400)}
+
+/* PHONE STAGE */
+.hero-right{display:flex;align-items:center;justify-content:center;position:relative;z-index:2}
+.phone-stage{position:relative;width:100%;max-width:460px;height:500px}
+.ph-wrap{position:absolute;filter:drop-shadow(0 20px 60px rgba(0,180,230,.35))}
+.ph-main{width:46%;left:27%;top:0;z-index:3;animation:flt 4s ease-in-out infinite}
+.ph-l{width:33%;left:3%;top:65px;z-index:2;transform:rotate(-11deg);animation:fltL 4.5s ease-in-out infinite .5s}
+.ph-r{width:33%;right:3%;top:65px;z-index:2;transform:rotate(11deg);animation:fltR 4s ease-in-out infinite 1s}
+@keyframes flt{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px)}}
+@keyframes fltL{0%,100%{transform:rotate(-11deg) translateY(0)}50%{transform:rotate(-11deg) translateY(-10px)}}
+@keyframes fltR{0%,100%{transform:rotate(11deg) translateY(0)}50%{transform:rotate(11deg) translateY(-10px)}}
+
+/* BUTTONS */
+.btn-p{display:inline-flex;align-items:center;gap:.4rem;background:linear-gradient(135deg,var(--cyan),var(--cyan2));color:var(--navy);text-decoration:none;padding:.85rem 1.9rem;font-size:.82rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;border-radius:4px;border:none;cursor:pointer;font-family:'DM Sans',sans-serif;transition:transform .15s,box-shadow .15s;box-shadow:0 4px 20px rgba(0,180,230,.4)}
+.btn-p:hover{transform:translateY(-2px);box-shadow:0 8px 32px rgba(0,180,230,.5)}
+.btn-o{display:inline-flex;align-items:center;gap:.4rem;border:1.5px solid rgba(0,180,230,.4);color:var(--white);text-decoration:none;padding:.85rem 1.9rem;font-size:.82rem;font-weight:500;letter-spacing:.06em;text-transform:uppercase;border-radius:4px;background:rgba(0,180,230,.05);transition:all .2s;cursor:pointer;font-family:'DM Sans',sans-serif}
+.btn-o:hover{border-color:var(--cyan);background:rgba(0,180,230,.12)}
+
+/* SECTIONS */
+section{padding:6rem 5vw}
+.lbl{font-size:.7rem;letter-spacing:.22em;text-transform:uppercase;color:var(--cyan);font-weight:600;margin-bottom:.8rem;display:flex;align-items:center;gap:.5rem}
+.lbl::before{content:'';display:block;width:20px;height:2px;background:var(--cyan)}
+.stitle{font-family:'Syne',sans-serif;font-size:clamp(1.8rem,3vw,3rem);font-weight:700;line-height:1.15;color:var(--white);margin-bottom:1rem}
+.ssub{font-size:.94rem;color:var(--g400);line-height:1.72;max-width:520px;margin-bottom:3rem}
+
+/* DEVICES */
+#dispositivos{background:linear-gradient(180deg,var(--navy) 0%,var(--navy2) 100%)}
+.dtabs{display:flex;gap:.5rem;margin-bottom:2.5rem;flex-wrap:wrap}
+.dtab{padding:.5rem 1.4rem;border:1.5px solid rgba(0,180,230,.2);background:transparent;border-radius:100px;font-size:.78rem;font-weight:500;cursor:pointer;transition:all .2s;color:var(--g400);font-family:'DM Sans',sans-serif}
+.dtab.active,.dtab:hover{background:rgba(0,180,230,.15);border-color:var(--cyan);color:var(--cyan)}
+.dpanel{display:none}
+.dpanel.active{display:grid;grid-template-columns:repeat(auto-fill,minmax(148px,1fr));gap:.75rem}
+.dcard{background:rgba(255,255,255,.03);border:1px solid rgba(0,180,230,.1);border-radius:12px;padding:1.1rem .9rem;text-align:center;transition:all .25s;cursor:default;position:relative;overflow:hidden}
+.dcard::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(0,180,230,.06),transparent);opacity:0;transition:opacity .3s}
+.dcard:hover{border-color:rgba(0,180,230,.4);transform:translateY(-3px);box-shadow:0 8px 24px rgba(0,180,230,.12)}
+.dcard:hover::before{opacity:1}
+.dcard svg{display:block;margin:0 auto .6rem}
+.dcard h4{font-size:.8rem;font-weight:500;color:var(--white);line-height:1.3}
+.dcard p{font-size:.67rem;color:var(--g400);margin-top:.2rem}
+
+/* SCHEDULE */
+#agendar{background:var(--navy2)}
+.sched-grid{display:grid;grid-template-columns:1fr 1.15fr;gap:4rem;align-items:start}
+.hours-list{list-style:none;margin-top:1.5rem;border:1px solid rgba(0,180,230,.1);border-radius:12px;overflow:hidden}
+.hours-list li{display:flex;justify-content:space-between;padding:.85rem 1.2rem;border-bottom:1px solid rgba(0,180,230,.07);font-size:.86rem;transition:background .2s}
+.hours-list li:last-child{border-bottom:none}
+.hours-list li:hover{background:rgba(0,180,230,.05)}
+.hours-list .day{color:var(--white);font-weight:500}
+.hours-list .time{color:var(--cyan);font-size:.82rem}
+.form-box{background:rgba(255,255,255,.03);border:1px solid rgba(0,180,230,.15);border-radius:16px;padding:2.5rem;backdrop-filter:blur(10px)}
+.ftitle{font-family:'Syne',sans-serif;font-size:1.6rem;font-weight:700;color:var(--white);margin-bottom:1.6rem}
+.fg{margin-bottom:1.1rem}
+.fg label{display:block;font-size:.7rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--g400);margin-bottom:.4rem}
+.fg input,.fg select,.fg textarea{width:100%;padding:.72rem 1rem;border:1.5px solid rgba(0,180,230,.15);border-radius:8px;font-family:'DM Sans',sans-serif;font-size:.86rem;color:var(--white);background:rgba(255,255,255,.05);transition:border-color .2s;outline:none}
+.fg input::placeholder,.fg textarea::placeholder{color:var(--g400)}
+.fg input:focus,.fg select:focus,.fg textarea:focus{border-color:var(--cyan);background:rgba(0,180,230,.06)}
+.fg select option{background:var(--navy2);color:var(--white)}
+.fg textarea{resize:vertical;min-height:72px}
+.frow{display:grid;grid-template-columns:1fr 1fr;gap:.9rem}
+.sbtn{width:100%;padding:.92rem;background:linear-gradient(135deg,var(--cyan),var(--cyan2));color:var(--navy);border:none;border-radius:8px;font-size:.82rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;cursor:pointer;font-family:'DM Sans',sans-serif;transition:opacity .2s,transform .15s;margin-top:.5rem;box-shadow:0 4px 20px rgba(0,180,230,.35)}
+.sbtn:hover{opacity:.9;transform:translateY(-1px)}
+.sbtn:disabled{opacity:.5;cursor:not-allowed}
+.wa-note{display:flex;align-items:center;gap:.45rem;font-size:.71rem;color:var(--g400);margin-top:.65rem}
+
+/* LOCATION */
+#ubicacion{background:var(--navy)}
+.loc-grid{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center}
+.loc-item{display:flex;gap:.8rem;margin-bottom:1.1rem;font-size:.9rem;color:var(--g400);line-height:1.55}
+.loc-item .ico{font-size:1.2rem;flex-shrink:0;margin-top:1px}
+.loc-item strong{color:var(--white)}
+.social-links{display:flex;gap:.75rem;margin-top:1.8rem;flex-wrap:wrap}
+.social-btn{display:inline-flex;align-items:center;gap:.5rem;padding:.55rem 1.1rem;border:1.5px solid rgba(0,180,230,.2);border-radius:100px;font-size:.77rem;font-weight:500;color:var(--g400);text-decoration:none;transition:all .2s}
+.social-btn:hover{border-color:var(--cyan);color:var(--cyan);background:rgba(0,180,230,.08)}
+.map-box{border-radius:16px;overflow:hidden;border:1px solid rgba(0,180,230,.15);box-shadow:0 8px 40px rgba(0,180,230,.12);height:360px}
+.map-box iframe{width:100%;height:100%;border:none}
+
+/* ADMIN */
+#admin{background:var(--navy2)}
+.admin-login-box{max-width:420px;margin:0 auto;background:rgba(255,255,255,.03);border:1px solid rgba(0,180,230,.15);border-radius:16px;padding:2.5rem;text-align:center}
+.admin-panel{display:none}
+.fbar{display:flex;gap:.8rem;align-items:center;flex-wrap:wrap;margin-bottom:1.4rem}
+.fbar select,.fbar input{padding:.48rem .85rem;border:1.5px solid rgba(0,180,230,.15);border-radius:8px;font-family:'DM Sans',sans-serif;font-size:.8rem;background:rgba(255,255,255,.04);color:var(--white);outline:none}
+.fbar select option{background:var(--navy2)}
+.fbar input::placeholder{color:var(--g400)}
+.fbar select:focus,.fbar input:focus{border-color:var(--cyan)}
+.apt-wrap{overflow-x:auto;border-radius:12px;border:1px solid rgba(0,180,230,.1)}
+table{width:100%;border-collapse:collapse;font-size:.82rem}
+thead tr{background:rgba(0,180,230,.1)}
+thead th{padding:.8rem 1rem;text-align:left;font-weight:600;font-size:.7rem;letter-spacing:.07em;text-transform:uppercase;color:var(--cyan)}
+tbody tr{border-bottom:1px solid rgba(0,180,230,.06);transition:background .15s}
+tbody tr:hover{background:rgba(0,180,230,.04)}
+tbody td{padding:.8rem 1rem;color:var(--g400)}
+tbody td strong{color:var(--white)}
+.bdg{display:inline-block;padding:.2rem .6rem;border-radius:100px;font-size:.67rem;font-weight:600;text-transform:uppercase}
+.bp{background:rgba(0,180,230,.15);color:var(--cyan)}
+.bd{background:rgba(46,213,115,.15);color:#2ed573}
+.bm{background:rgba(255,71,87,.15);color:#ff4757}
+.wabtn{display:inline-flex;align-items:center;gap:.3rem;background:rgba(37,211,102,.15);color:#25d366;border:1px solid rgba(37,211,102,.3);border-radius:6px;padding:.28rem .65rem;font-size:.7rem;cursor:pointer;font-family:'DM Sans',sans-serif;font-weight:600;transition:all .2s}
+.wabtn:hover{background:rgba(37,211,102,.25)}
+.mkbtn{background:rgba(255,255,255,.06);border:1px solid rgba(0,180,230,.15);border-radius:6px;padding:.28rem .65rem;font-size:.7rem;cursor:pointer;font-family:'DM Sans',sans-serif;margin-left:.3rem;color:var(--white);transition:all .15s}
+.mkbtn:hover{background:rgba(0,180,230,.1)}
+
+/* FOOTER */
+footer{background:#060e1a;color:var(--g600);padding:2.5rem 5vw;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem;font-size:.77rem;border-top:1px solid rgba(0,180,230,.08)}
+.flogo{font-family:'Syne',sans-serif;font-size:1.3rem;color:var(--white);font-weight:700}
+.flogo span{color:var(--cyan)}
+.flinks{display:flex;gap:1.5rem}
+.flinks a{color:var(--g600);text-decoration:none;transition:color .2s}
+.flinks a:hover{color:var(--cyan)}
+
+/* MODAL CONFIRMACION */
+.overlay{display:none;position:fixed;inset:0;background:rgba(5,12,25,.8);backdrop-filter:blur(8px);z-index:300;align-items:center;justify-content:center}
+.overlay.open{display:flex}
+.modal-box{background:linear-gradient(135deg,var(--navy2),#0f2540);border:1px solid rgba(0,180,230,.25);border-radius:20px;padding:3rem 2.5rem;max-width:480px;width:92%;text-align:center;animation:popIn .3s ease;box-shadow:0 20px 80px rgba(0,180,230,.2)}
+.modal-box .mico{font-size:3rem;margin-bottom:.8rem}
+.modal-box h2{font-family:'Syne',sans-serif;font-size:2rem;font-weight:700;margin-bottom:.7rem;color:var(--white)}
+.modal-box p{font-size:.86rem;color:var(--g400);line-height:1.6;margin-bottom:1.2rem}
+.mdetail{background:rgba(0,180,230,.06);border:1px solid rgba(0,180,230,.15);border-radius:10px;padding:1rem 1.2rem;text-align:left;font-size:.83rem;line-height:2;margin-bottom:1.3rem;color:var(--g400)}
+.mdetail strong{color:var(--white)}
+
+/* POPUP PROMO */
+.popup-overlay{display:none;position:fixed;inset:0;background:rgba(5,12,25,.7);backdrop-filter:blur(6px);z-index:400;align-items:center;justify-content:center}
+.popup-overlay.open{display:flex}
+.popup-box{background:linear-gradient(135deg,#0d1f3c,#0a2a50);border:1px solid rgba(0,180,230,.3);border-radius:20px;padding:2.5rem;max-width:420px;width:92%;text-align:center;position:relative;animation:popIn .4s ease;box-shadow:0 20px 80px rgba(0,180,230,.3)}
+.popup-close{position:absolute;top:1rem;right:1rem;background:rgba(0,180,230,.1);border:none;color:var(--white);width:30px;height:30px;border-radius:50%;font-size:1rem;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:background .2s}
+.popup-close:hover{background:rgba(0,180,230,.25)}
+.popup-box h3{font-family:'Syne',sans-serif;font-size:1.55rem;font-weight:800;color:var(--white);margin-bottom:.5rem;line-height:1.2}
+.popup-box h3 span{background:linear-gradient(90deg,var(--cyan),#64d8ff);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.popup-box p{font-size:.87rem;color:var(--g400);line-height:1.6;margin-bottom:1.4rem}
+.popup-pulse{animation:ppulse 2s ease-in-out infinite}
+@keyframes ppulse{0%,100%{box-shadow:0 4px 20px rgba(0,180,230,.4)}50%{box-shadow:0 4px 40px rgba(0,180,230,.7)}}
+
+@keyframes fadeUp{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:translateY(0)}}
+@keyframes popIn{from{opacity:0;transform:scale(.88)}to{opacity:1;transform:scale(1)}}
+.ani{opacity:0;transform:translateY(20px);transition:opacity .7s ease,transform .7s ease}
+.ani.in{opacity:1;transform:translateY(0)}
+.d1{transition-delay:.1s}.d2{transition-delay:.2s}
+.hero-left{animation:fadeUp .8s ease both}
+.hero-right-anim{animation:fadeUp .9s ease both .2s}
+
+@media(max-width:900px){
+  nav ul{display:none}
+  .hero,.sched-grid,.loc-grid{grid-template-columns:1fr;gap:2.5rem}
+  .hero{padding-top:6.5rem}
+  .frow{grid-template-columns:1fr}
+  .phone-stage{height:320px}
+}
+@media(max-width:480px){
+  section{padding:4rem 5vw}
+  .hero h1{font-size:2.4rem}
+  .dpanel.active{grid-template-columns:repeat(auto-fill,minmax(128px,1fr))}
+}
+</style>
 </head>
-<body class="bg-[#001f3f] text-white">
-    <!-- NAVBAR -->
-    <nav class="bg-[#001f3f]/95 backdrop-blur-lg fixed top-0 w-full z-50 border-b border-white/10">
-        <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
-            <div class="flex items-center gap-3">
-                <div class="w-12 h-12 bg-white rounded-full flex items-center justify-center shadow-2xl">
-                    <span class="text-[#001f3f] text-3xl font-bold logo-glow">N</span>
-                </div>
-                <div>
-                    <h1 class="text-2xl font-bold tracking-tighter tail-text text-white">nextcell</h1>
-                </div>
-            </div>
-           
-            <div class="hidden md:flex items-center gap-8 text-sm font-medium">
-                <a href="#dispositivos" class="hover:text-cyan-400 transition">Dispositivos</a>
-                <a href="#agendar" class="hover:text-cyan-400 transition">Agendar Cita</a>
-                <a href="#horarios" class="hover:text-cyan-400 transition">Horarios</a>
-                <a href="#contacto" class="hover:text-cyan-400 transition">Contacto</a>
-                <button onclick="mostrarAdmin()" class="bg-white text-[#001f3f] px-6 py-2 rounded-full font-semibold hover:bg-cyan-400 hover:text-white transition">
-                    Ver Reservas
-                </button>
-            </div>
-           
-            <!-- WhatsApp flotante -->
-            <a href="https://wa.me/573135987823" target="_blank" class="fixed bottom-6 right-6 bg-green-500 text-white w-14 h-14 rounded-full flex items-center justify-center shadow-2xl hover:scale-110 transition z-50">
-                <i class="fa-brands fa-whatsapp text-3xl"></i>
-            </a>
-           
-            <button onclick="toggleMobileMenu()" class="md:hidden text-3xl">
-                <i class="fa-solid fa-bars"></i>
-            </button>
+<body>
+
+<nav>
+  <div class="nav-brand">
+    <img class="nav-logo" src="data:image/png;base64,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" alt="Nextcell">
+    <div class="nav-name">next<span>cell</span></div>
+  </div>
+  <ul>
+    <li><a href="#dispositivos">Catálogo</a></li>
+    <li><a href="#agendar">Agendar</a></li>
+    <li><a href="#ubicacion">Ubicación</a></li>
+    <li><a href="#admin" class="nav-cta">Admin</a></li>
+  </ul>
+</nav>
+
+<section class="hero">
+  <div class="hero-grid"></div>
+  <div class="hero-glow"></div>
+  <img class="hero-bg-logo" src="data:image/jpeg;base64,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" alt="">
+
+  <div class="hero-left">
+    <p class="hero-eyebrow">Centro de Alta Tecnología · Bogotá</p>
+    <h1>Tu próximo<br><em>iPhone</em><br>te espera.</h1>
+    <p class="hero-sub">Del iPhone 11 al 17 Pro Max, MacBooks e iPads. Agenda tu cita y ven a recogerlo. Confirmación instantánea por WhatsApp.</p>
+    <div class="hero-btns">
+      <a href="#agendar" class="btn-p">📅 Agendar cita</a>
+      <a href="#dispositivos" class="btn-o">Ver catálogo</a>
+    </div>
+    <div class="trust-bar">
+      <div class="trust-item"><span>📱</span> iPhone 11–17 Pro Max</div>
+      <div class="trust-item"><span>💬</span> Confirmación WhatsApp</div>
+      <div class="trust-item"><span>📍</span> Bogotá</div>
+    </div>
+  </div>
+
+  <div class="hero-right hero-right-anim">
+    <div class="phone-stage">
+      <div class="ph-wrap ph-l">
+        <svg width="130" height="255" viewBox="0 0 52 104"><rect x="1" y="1" width="50" height="102" rx="11" fill="#0d1f3c" stroke="#00b4e6" stroke-width="1.2"/><rect x="4" y="10" width="44" height="80" rx="5" fill="#060e1a"/><rect x="16" y="12" width="20" height="5" rx="2.5" fill="#1a3a6b"/><circle cx="26" cy="95" r="3" fill="#1a3a6b"/><rect x="8" y="20" width="36" height="22" rx="3" fill="#0a2a50" opacity=".8"/><circle cx="26" cy="31" r="8" fill="none" stroke="#00b4e6" stroke-width="1" opacity=".5"/></svg>
+      </div>
+      <div class="ph-wrap ph-main">
+        <svg width="190" height="370" viewBox="0 0 52 104"><defs><linearGradient id="pg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#1a3a6b"/><stop offset="100%" stop-color="#0a1628"/></linearGradient></defs><rect x="1" y="1" width="50" height="102" rx="11" fill="url(#pg)" stroke="#00b4e6" stroke-width="1.8"/><rect x="4" y="10" width="44" height="80" rx="5" fill="#030810"/><rect x="15" y="12" width="22" height="6" rx="3" fill="#0d2040"/><circle cx="26" cy="15" r="2" fill="#00b4e6" opacity=".6"/><circle cx="26" cy="95" r="3.5" fill="#0d2040"/><rect x="7" y="14" width="38" height="24" rx="3" fill="#0a1f3c" opacity=".9"/><rect x="10" y="17" width="20" height="2" rx="1" fill="#00b4e6" opacity=".5"/><rect x="10" y="21" width="14" height="2" rx="1" fill="#3d5a78" opacity=".6"/><rect x="10" y="42" width="32" height="30" rx="3" fill="#061220"/><circle cx="26" cy="57" r="10" fill="none" stroke="#00b4e6" stroke-width="1.5" opacity=".4"/><circle cx="26" cy="57" r="5" fill="#00b4e6" opacity=".2"/></svg>
+      </div>
+      <div class="ph-wrap ph-r">
+        <svg width="130" height="255" viewBox="0 0 52 104"><rect x="1" y="1" width="50" height="102" rx="11" fill="#0a2240" stroke="#64d8ff" stroke-width="1.2"/><rect x="4" y="10" width="44" height="80" rx="5" fill="#060e1a"/><rect x="16" y="12" width="20" height="5" rx="2.5" fill="#1a3a6b"/><circle cx="26" cy="95" r="3" fill="#1a3a6b"/><rect x="8" y="20" width="36" height="22" rx="3" fill="#091a35" opacity=".8"/><rect x="12" y="25" width="28" height="2" rx="1" fill="#64d8ff" opacity=".4"/><rect x="12" y="29" width="20" height="2" rx="1" fill="#3d5a78" opacity=".4"/></svg>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="dispositivos">
+  <div class="ani">
+    <p class="lbl">Catálogo</p>
+    <h2 class="stitle">Todos los dispositivos</h2>
+    <p class="ssub">iPhones del 11 al 17 Pro Max, MacBooks e iPads. Todos los colores y capacidades.</p>
+  </div>
+  <div class="dtabs ani">
+    <button class="dtab active" onclick="showTab('iphone',this)">📱 iPhone</button>
+    <button class="dtab" onclick="showTab('macbook',this)">💻 MacBook</button>
+    <button class="dtab" onclick="showTab('ipad',this)">📟 iPad</button>
+  </div>
+
+  <div class="dpanel active" id="tab-iphone">
+    <div class="dcard"><svg width="44" height="80" viewBox="0 0 44 80"><rect x="1" y="1" width="42" height="78" rx="9" fill="#0d1f3c" stroke="#c9a96e" stroke-width="1.5"/><rect x="3" y="9" width="38" height="60" rx="5" fill="#030810"/><rect x="14" y="11" width="16" height="4" rx="2" fill="#c9a96e" opacity=".5"/><circle cx="22" cy="73" r="3" fill="#c9a96e" opacity=".5"/></svg><h4>iPhone 17 Pro Max</h4><p>2025 · Nuevo ✦</p></div>
+    <div class="dcard"><svg width="44" height="80" viewBox="0 0 44 80"><rect x="1" y="1" width="42" height="78" rx="9" fill="#0d1f3c" stroke="#c9a96e" stroke-width="1.5"/><rect x="3" y="9" width="38" height="60" rx="5" fill="#030810"/><rect x="14" y="11" width="16" height="4" rx="2" fill="#c9a96e" opacity=".5"/><circle cx="22" cy="73" r="3" fill="#c9a96e" opacity=".5"/></svg><h4>iPhone 17 Pro</h4><p>2025 · Nuevo ✦</p></div>
+    <div class="dcard"><svg width="44" height="80" viewBox="0 0 44 80"><rect x="1" y="1" width="42" height="78" rx="9" fill="#0d1f3c" stroke="#c9a96e" stroke-width="1.5"/><rect x="3" y="9" width="38" height="60" rx="5" fill="#030810"/><rect x="14" y="11" width="16" height="4" rx="2" fill="#c9a96e" opacity=".5"/><circle cx="22" cy="73" r="3" fill="#c9a96e" opacity=".5"/></svg><h4>iPhone 17 Plus</h4><p>2025 · Nuevo ✦</p></div>
+    <div class="dcard"><svg width="44" height="80" viewBox="0 0 44 80"><rect x="1" y="1" width="42" height="78" rx="9" fill="#0d1f3c" stroke="#c9a96e" stroke-width="1.5"/><rect x="3" y="9" width="38" height="60" rx="5" fill="#030810"/><rect x="14" y="11" width="16" height="4" rx="2" fill="#c9a96e" opacity=".5"/><circle cx="22" cy="73" r="3" fill="#c9a96e" opacity=".5"/></svg><h4>iPhone 17</h4><p>2025 · Nuevo ✦</p></div>
+    <div class="dcard"><svg width="44" height="80" viewBox="0 0 44 80"><rect x="1" y="1" width="42" height="78" rx="9" fill="#091a35" stroke="#00b4e6" stroke-width="1.3"/><rect x="3" y="9" width="38" height="60" rx="5" fill="#030810"/><rect x="14" y="11" width="16" height="4" rx="2" fill="#00b4e6" opacity=".4"/><circle cx="22" cy="73" r="3" fill="#00b4e6" opacity=".4"/></svg><h4>iPhone 16 Pro Max</h4><p>2024</p></div>
+    <div class="dcard"><svg width="44" height="80" viewBox="0 0 44 80"><rect x="1" y="1" width="42" height="78" rx="9" fill="#091a35" stroke="#00b4e6" stroke-width="1.3"/><rect x="3" y="9" width="38" height="60" rx="5" fill="#030810"/><rect x="14" y="11" width="16" height="4" rx="2" fill="#00b4e6" opacity=".4"/><circle cx="22" cy="73" r="3" fill="#00b4e6" opacity=".4"/></svg><h4>iPhone 16 Pro</h4><p>2024</p></div>
+    <div class="dcard"><svg width="44" height="80" viewBox="0 0 44 80"><rect x="1" y="1" width="42" height="78" rx="9" fill="#091a35" stroke="#00b4e6" stroke-width="1.3"/><rect x="3" y="9" width="38" height="60" rx="5" fill="#030810"/><rect x="14" y="11" width="16" height="4" rx="2" fill="#00b4e6" opacity=".4"/><circle cx="22" cy="73" r="3" fill="#00b4e6" opacity=".4"/></svg><h4>iPhone 16 Plus</h4><p>2024</p></div>
+    <div class="dcard"><svg width="44" height="80" viewBox="0 0 44 80"><rect x="1" y="1" width="42" height="78" rx="9" fill="#091a35" stroke="#00b4e6" stroke-width="1.3"/><rect x="3" y="9" width="38" height="60" rx="5" fill="#030810"/><rect x="14" y="11" width="16" height="4" rx="2" fill="#00b4e6" opacity=".4"/><circle cx="22" cy="73" r="3" fill="#00b4e6" opacity=".4"/></svg><h4>iPhone 16</h4><p>2024</p></div>
+    <div class="dcard"><svg width="44" height="80" viewBox="0 0 44 80"><rect x="1" y="1" width="42" height="78" rx="9" fill="#071530" stroke="#3d8bc9" stroke-width="1.2"/><rect x="3" y="9" width="38" height="60" rx="5" fill="#030810"/><rect x="14" y="11" width="16" height="4" rx="2" fill="#3d8bc9" opacity=".4"/><circle cx="22" cy="73" r="3" fill="#3d8bc9" opacity=".4"/></svg><h4>iPhone 15 Pro Max</h4><p>2023</p></div>
+    <div class="dcard"><svg width="44" height="80" viewBox="0 0 44 80"><rect x="1" y="1" width="42" height="78" rx="9" fill="#071530" stroke="#3d8bc9" stroke-width="1.2"/><rect x="3" y="9" width="38" height="60" rx="5" fill="#030810"/><rect x="14" y="11" width="16" height="4" rx="2" fill="#3d8bc9" opacity=".4"/><circle cx="22" cy="73" r="3" fill="#3d8bc9" opacity=".4"/></svg><h4>iPhone 15 Pro</h4><p>2023</p></div>
+    <div class="dcard"><svg width="44" height="80" viewBox="0 0 44 80"><rect x="1" y="1" width="42" height="78" rx="9" fill="#071530" stroke="#3d8bc9" stroke-width="1.2"/><rect x="3" y="9" width="38" height="60" rx="5" fill="#030810"/><rect x="14" y="11" width="16" height="4" rx="2" fill="#3d8bc9" opacity=".4"/><circle cx="22" cy="73" r="3" fill="#3d8bc9" opacity=".4"/></svg><h4>iPhone 15 Plus</h4><p>2023</p></div>
+    <div class="dcard"><svg width="44" height="80" viewBox="0 0 44 80"><rect x="1" y="1" width="42" height="78" rx="9" fill="#071530" stroke="#3d8bc9" stroke-width="1.2"/><rect x="3" y="9" width="38" height="60" rx="5" fill="#030810"/><rect x="14" y="11" width="16" height="4" rx="2" fill="#3d8bc9" opacity=".4"/><circle cx="22" cy="73" r="3" fill="#3d8bc9" opacity=".4"/></svg><h4>iPhone 15</h4><p>2023</p></div>
+    <div class="dcard"><svg width="44" height="80" viewBox="0 0 44 80"><rect x="1" y="1" width="42" height="78" rx="9" fill="#06122a" stroke="#5a7fa0" stroke-width="1.1"/><rect x="3" y="9" width="38" height="60" rx="5" fill="#030810"/><rect x="11" y="10" width="22" height="6" rx="3" fill="#5a7fa0" opacity=".3"/><circle cx="22" cy="73" r="3" fill="#5a7fa0" opacity=".3"/></svg><h4>iPhone 14 Pro Max</h4><p>2022</p></div>
+    <div class="dcard"><svg width="44" height="80" viewBox="0 0 44 80"><rect x="1" y="1" width="42" height="78" rx="9" fill="#06122a" stroke="#5a7fa0" stroke-width="1.1"/><rect x="3" y="9" width="38" height="60" rx="5" fill="#030810"/><rect x="11" y="10" width="22" height="6" rx="3" fill="#5a7fa0" opacity=".3"/><circle cx="22" cy="73" r="3" fill="#5a7fa0" opacity=".3"/></svg><h4>iPhone 14 Pro</h4><p>2022</p></div>
+    <div class="dcard"><svg width="44" height="80" viewBox="0 0 44 80"><rect x="1" y="1" width="42" height="78" rx="9" fill="#06122a" stroke="#5a7fa0" stroke-width="1.1"/><rect x="3" y="9" width="38" height="60" rx="5" fill="#030810"/><rect x="11" y="10" width="22" height="6" rx="3" fill="#5a7fa0" opacity=".3"/><circle cx="22" cy="73" r="3" fill="#5a7fa0" opacity=".3"/></svg><h4>iPhone 14 Plus</h4><p>2022</p></div>
+    <div class="dcard"><svg width="44" height="80" viewBox="0 0 44 80"><rect x="1" y="1" width="42" height="78" rx="9" fill="#06122a" stroke="#5a7fa0" stroke-width="1.1"/><rect x="3" y="9" width="38" height="60" rx="5" fill="#030810"/><rect x="11" y="10" width="22" height="6" rx="3" fill="#5a7fa0" opacity=".3"/><circle cx="22" cy="73" r="3" fill="#5a7fa0" opacity=".3"/></svg><h4>iPhone 14</h4><p>2022</p></div>
+    <div class="dcard"><svg width="44" height="80" viewBox="0 0 44 80"><rect x="1" y="1" width="42" height="78" rx="8" fill="#060f22" stroke="#6b8caa" stroke-width="1"/><rect x="3" y="9" width="38" height="60" rx="4" fill="#030810"/><rect x="12" y="10" width="20" height="5" rx="2.5" fill="#6b8caa" opacity=".3"/><circle cx="22" cy="73" r="3" fill="#6b8caa" opacity=".3"/></svg><h4>iPhone 13 Pro Max</h4><p>2021</p></div>
+    <div class="dcard"><svg width="44" height="80" viewBox="0 0 44 80"><rect x="1" y="1" width="42" height="78" rx="8" fill="#060f22" stroke="#6b8caa" stroke-width="1"/><rect x="3" y="9" width="38" height="60" rx="4" fill="#030810"/><rect x="12" y="10" width="20" height="5" rx="2.5" fill="#6b8caa" opacity=".3"/><circle cx="22" cy="73" r="3" fill="#6b8caa" opacity=".3"/></svg><h4>iPhone 13 Pro</h4><p>2021</p></div>
+    <div class="dcard"><svg width="44" height="80" viewBox="0 0 44 80"><rect x="1" y="1" width="42" height="78" rx="8" fill="#060f22" stroke="#6b8caa" stroke-width="1"/><rect x="3" y="9" width="38" height="60" rx="4" fill="#030810"/><rect x="12" y="10" width="20" height="5" rx="2.5" fill="#6b8caa" opacity=".3"/><circle cx="22" cy="73" r="3" fill="#6b8caa" opacity=".3"/></svg><h4>iPhone 13</h4><p>2021</p></div>
+    <div class="dcard"><svg width="38" height="70" viewBox="0 0 44 80"><rect x="1" y="1" width="42" height="78" rx="8" fill="#060f22" stroke="#6b8caa" stroke-width="1"/><rect x="3" y="9" width="38" height="60" rx="4" fill="#030810"/><rect x="12" y="10" width="20" height="5" rx="2.5" fill="#6b8caa" opacity=".3"/><circle cx="22" cy="73" r="3" fill="#6b8caa" opacity=".3"/></svg><h4>iPhone 13 Mini</h4><p>2021</p></div>
+    <div class="dcard"><svg width="44" height="80" viewBox="0 0 44 80"><rect x="1" y="1" width="42" height="78" rx="7" fill="#050d1e" stroke="#8aadcc" stroke-width="1"/><rect x="3" y="9" width="38" height="60" rx="4" fill="#020609"/><rect x="12" y="10" width="20" height="5" rx="2.5" fill="#8aadcc" opacity=".3"/><circle cx="22" cy="73" r="3" fill="#8aadcc" opacity=".3"/></svg><h4>iPhone 12 Pro Max</h4><p>2020</p></div>
+    <div class="dcard"><svg width="44" height="80" viewBox="0 0 44 80"><rect x="1" y="1" width="42" height="78" rx="7" fill="#050d1e" stroke="#8aadcc" stroke-width="1"/><rect x="3" y="9" width="38" height="60" rx="4" fill="#020609"/><rect x="12" y="10" width="20" height="5" rx="2.5" fill="#8aadcc" opacity=".3"/><circle cx="22" cy="73" r="3" fill="#8aadcc" opacity=".3"/></svg><h4>iPhone 12 Pro</h4><p>2020</p></div>
+    <div class="dcard"><svg width="44" height="80" viewBox="0 0 44 80"><rect x="1" y="1" width="42" height="78" rx="7" fill="#050d1e" stroke="#8aadcc" stroke-width="1"/><rect x="3" y="9" width="38" height="60" rx="4" fill="#020609"/><rect x="12" y="10" width="20" height="5" rx="2.5" fill="#8aadcc" opacity=".3"/><circle cx="22" cy="73" r="3" fill="#8aadcc" opacity=".3"/></svg><h4>iPhone 12</h4><p>2020</p></div>
+    <div class="dcard"><svg width="38" height="70" viewBox="0 0 44 80"><rect x="1" y="1" width="42" height="78" rx="7" fill="#050d1e" stroke="#8aadcc" stroke-width="1"/><rect x="3" y="9" width="38" height="60" rx="4" fill="#020609"/><rect x="12" y="10" width="20" height="5" rx="2.5" fill="#8aadcc" opacity=".3"/><circle cx="22" cy="73" r="3" fill="#8aadcc" opacity=".3"/></svg><h4>iPhone 12 Mini</h4><p>2020</p></div>
+    <div class="dcard"><svg width="44" height="80" viewBox="0 0 44 80"><rect x="1" y="1" width="42" height="78" rx="10" fill="#040c1a" stroke="#a0bcd4" stroke-width="1"/><rect x="3" y="9" width="38" height="60" rx="5" fill="#020609"/><rect x="9" y="10" width="26" height="8" rx="4" fill="#a0bcd4" opacity=".25"/><circle cx="22" cy="73" r="3.5" fill="#a0bcd4" opacity=".25"/></svg><h4>iPhone 11 Pro Max</h4><p>2019</p></div>
+    <div class="dcard"><svg width="44" height="80" viewBox="0 0 44 80"><rect x="1" y="1" width="42" height="78" rx="10" fill="#040c1a" stroke="#a0bcd4" stroke-width="1"/><rect x="3" y="9" width="38" height="60" rx="5" fill="#020609"/><rect x="9" y="10" width="26" height="8" rx="4" fill="#a0bcd4" opacity=".25"/><circle cx="22" cy="73" r="3.5" fill="#a0bcd4" opacity=".25"/></svg><h4>iPhone 11 Pro</h4><p>2019</p></div>
+    <div class="dcard"><svg width="44" height="80" viewBox="0 0 44 80"><rect x="1" y="1" width="42" height="78" rx="10" fill="#040c1a" stroke="#a0bcd4" stroke-width="1"/><rect x="3" y="9" width="38" height="60" rx="5" fill="#020609"/><rect x="9" y="10" width="26" height="8" rx="4" fill="#a0bcd4" opacity=".25"/><circle cx="22" cy="73" r="3.5" fill="#a0bcd4" opacity=".25"/></svg><h4>iPhone 11</h4><p>2019</p></div>
+  </div>
+
+  <div class="dpanel" id="tab-macbook">
+    <div class="dcard"><svg width="72" height="46" viewBox="0 0 72 46"><rect x="4" y="1" width="64" height="38" rx="4" fill="#0d1f3c" stroke="#00b4e6" stroke-width="1.3"/><rect x="7" y="4" width="58" height="32" rx="2" fill="#030810"/><rect x="17" y="15" width="38" height="2" rx="1" fill="#00b4e6" opacity=".3"/><rect x="0" y="39" width="72" height="6" rx="3" fill="#1a3a6b"/><rect x="24" y="40" width="24" height="4" rx="2" fill="#0d1f3c"/></svg><h4>MacBook Air M3</h4><p>13" / 15" · 2024</p></div>
+    <div class="dcard"><svg width="72" height="46" viewBox="0 0 72 46"><rect x="4" y="1" width="64" height="38" rx="4" fill="#091a35" stroke="#00b4e6" stroke-width="1.3"/><rect x="7" y="4" width="58" height="32" rx="2" fill="#030810"/><rect x="17" y="15" width="38" height="2" rx="1" fill="#00b4e6" opacity=".25"/><rect x="0" y="39" width="72" height="6" rx="3" fill="#1a3a6b"/><rect x="24" y="40" width="24" height="4" rx="2" fill="#091a35"/></svg><h4>MacBook Air M2</h4><p>13" / 15" · 2022–23</p></div>
+    <div class="dcard"><svg width="72" height="46" viewBox="0 0 72 46"><rect x="4" y="1" width="64" height="38" rx="4" fill="#060f22" stroke="#3d8bc9" stroke-width="1.1"/><rect x="7" y="4" width="58" height="32" rx="2" fill="#020609"/><rect x="17" y="15" width="38" height="2" rx="1" fill="#3d8bc9" opacity=".25"/><rect x="0" y="39" width="72" height="6" rx="3" fill="#112040"/><rect x="24" y="40" width="24" height="4" rx="2" fill="#060f22"/></svg><h4>MacBook Air M1</h4><p>13" · 2020</p></div>
+    <div class="dcard"><svg width="72" height="46" viewBox="0 0 72 46"><rect x="4" y="1" width="64" height="40" rx="3" fill="#030810" stroke="#00b4e6" stroke-width="1.5"/><rect x="7" y="4" width="58" height="34" rx="2" fill="#000"/><rect x="17" y="17" width="38" height="2" rx="1" fill="#00b4e6" opacity=".4"/><rect x="2" y="41" width="68" height="4" rx="2" fill="#1a3a6b"/><rect x="25" y="42" width="22" height="2" rx="1" fill="#030810"/></svg><h4>MacBook Pro M4</h4><p>14" / 16" · 2024</p></div>
+    <div class="dcard"><svg width="72" height="46" viewBox="0 0 72 46"><rect x="4" y="1" width="64" height="40" rx="3" fill="#030810" stroke="#3d8bc9" stroke-width="1.3"/><rect x="7" y="4" width="58" height="34" rx="2" fill="#000"/><rect x="17" y="17" width="38" height="2" rx="1" fill="#3d8bc9" opacity=".35"/><rect x="2" y="41" width="68" height="4" rx="2" fill="#112040"/><rect x="25" y="42" width="22" height="2" rx="1" fill="#030810"/></svg><h4>MacBook Pro M3</h4><p>14" / 16" · 2023</p></div>
+    <div class="dcard"><svg width="72" height="46" viewBox="0 0 72 46"><rect x="4" y="1" width="64" height="40" rx="3" fill="#030810" stroke="#5a7fa0" stroke-width="1.1"/><rect x="7" y="4" width="58" height="34" rx="2" fill="#000"/><rect x="17" y="17" width="38" height="2" rx="1" fill="#5a7fa0" opacity=".3"/><rect x="2" y="41" width="68" height="4" rx="2" fill="#0d1f3c"/><rect x="25" y="42" width="22" height="2" rx="1" fill="#030810"/></svg><h4>MacBook Pro M2</h4><p>13" / 14" / 16" · 2022</p></div>
+  </div>
+
+  <div class="dpanel" id="tab-ipad">
+    <div class="dcard"><svg width="56" height="74" viewBox="0 0 56 74"><rect x="1" y="1" width="54" height="72" rx="8" fill="#0d1f3c" stroke="#00b4e6" stroke-width="1.5"/><rect x="4" y="7" width="48" height="58" rx="4" fill="#030810"/><rect x="21" y="3" width="14" height="4" rx="2" fill="#00b4e6" opacity=".4"/><circle cx="28" cy="69" r="2.5" fill="#00b4e6" opacity=".4"/></svg><h4>iPad Pro M4</h4><p>11" / 13" · 2024</p></div>
+    <div class="dcard"><svg width="56" height="74" viewBox="0 0 56 74"><rect x="1" y="1" width="54" height="72" rx="8" fill="#091a35" stroke="#00b4e6" stroke-width="1.3"/><rect x="4" y="7" width="48" height="58" rx="4" fill="#030810"/><rect x="21" y="3" width="14" height="4" rx="2" fill="#00b4e6" opacity=".3"/><circle cx="28" cy="69" r="2.5" fill="#00b4e6" opacity=".3"/></svg><h4>iPad Pro M2</h4><p>11" / 12.9" · 2022</p></div>
+    <div class="dcard"><svg width="56" height="74" viewBox="0 0 56 74"><rect x="1" y="1" width="54" height="72" rx="8" fill="#0d1f3c" stroke="#c9a96e" stroke-width="1.5"/><rect x="4" y="7" width="48" height="58" rx="4" fill="#030810"/><rect x="21" y="3" width="14" height="4" rx="2" fill="#c9a96e" opacity=".4"/><circle cx="28" cy="69" r="2.5" fill="#c9a96e" opacity=".4"/></svg><h4>iPad Air M2</h4><p>11" / 13" · 2024</p></div>
+    <div class="dcard"><svg width="56" height="74" viewBox="0 0 56 74"><rect x="1" y="1" width="54" height="72" rx="8" fill="#091a35" stroke="#3d8bc9" stroke-width="1.2"/><rect x="4" y="7" width="48" height="58" rx="4" fill="#030810"/><rect x="21" y="3" width="14" height="4" rx="2" fill="#3d8bc9" opacity=".3"/><circle cx="28" cy="69" r="2.5" fill="#3d8bc9" opacity=".3"/></svg><h4>iPad Air M1</h4><p>11" · 2022</p></div>
+    <div class="dcard"><svg width="48" height="64" viewBox="0 0 56 74"><rect x="1" y="1" width="54" height="72" rx="8" fill="#060f22" stroke="#5a7fa0" stroke-width="1.1"/><rect x="4" y="7" width="48" height="58" rx="4" fill="#020609"/><rect x="21" y="3" width="14" height="4" rx="2" fill="#5a7fa0" opacity=".3"/><circle cx="28" cy="69" r="2.5" fill="#5a7fa0" opacity=".3"/></svg><h4>iPad Mini 7 / 6</h4><p>8.3" · 2021–24</p></div>
+    <div class="dcard"><svg width="56" height="74" viewBox="0 0 56 74"><rect x="1" y="1" width="54" height="72" rx="8" fill="#050d1e" stroke="#6b8caa" stroke-width="1"/><rect x="4" y="7" width="48" height="58" rx="4" fill="#020609"/><rect x="21" y="3" width="14" height="4" rx="2" fill="#6b8caa" opacity=".25"/><circle cx="28" cy="69" r="2.5" fill="#6b8caa" opacity=".25"/></svg><h4>iPad (10ª gen)</h4><p>10.9" · 2022</p></div>
+  </div>
+</section>
+
+<section id="agendar">
+  <div class="sched-grid">
+    <div class="ani">
+      <p class="lbl">Horarios</p>
+      <h2 class="stitle">Ven cuando<br>quieras</h2>
+      <p class="ssub">Agenda tu visita y lo tenemos listo para ti.</p>
+      <ul class="hours-list">
+        <li><span class="day">Lunes</span><span class="time">8:00 a.m. – 7:00 p.m.</span></li>
+        <li><span class="day">Martes – Viernes</span><span class="time">8:00 a.m. – 7:00 p.m.</span></li>
+        <li><span class="day">Sábado</span><span class="time">8:00 a.m. – 7:00 p.m.</span></li>
+        <li><span class="day">Domingo</span><span class="time">8:00 a.m. – 6:00 p.m.</span></li>
+      </ul>
+    </div>
+    <div class="form-box ani d1">
+      <h3 class="ftitle">Agenda tu cita 📅</h3>
+      <form id="apptForm" onsubmit="handleSubmit(event)">
+        <div class="frow">
+          <div class="fg"><label>Nombre completo</label><input type="text" id="fn" placeholder="Ej. Carlos López" required></div>
+          <div class="fg"><label>WhatsApp</label><input type="tel" id="fp" placeholder="300 000 0000" required></div>
         </div>
-    </nav>
-
-    <!-- HERO -->
-    <section class="hero-bg min-h-screen flex items-center pt-20">
-        <div class="max-w-7xl mx-auto px-6 grid md:grid-cols-2 gap-12 items-center relative z-10">
-            <div class="space-y-8">
-                <div class="inline-flex items-center gap-2 bg-white/10 backdrop-blur-md px-5 py-2 rounded-full text-sm">
-                    <span class="w-3 h-3 bg-cyan-400 rounded-full animate-pulse"></span>
-                    PREMIUM APPLE EXPERIENCE
-                </div>
-               
-                <h1 class="text-6xl md:text-7xl font-bold leading-none tracking-tighter tail-text">
-                    TU NUEVO<br>DISPOSITIVO<br>APPLE TE ESPERA
-                </h1>
-               
-                <p class="text-xl text-white/80 max-w-md">
-                    Desde iPhone 11 hasta iPhone 17 Pro Max, MacBook y iPad.<br>
-                    Agenda tu cita y vive la experiencia Nextcell.
-                </p>
-               
-                <div class="flex flex-wrap gap-4">
-                    <button onclick="scrollToSection('agendar')" class="bg-white text-[#001f3f] px-10 py-4 rounded-2xl font-semibold text-lg flex items-center gap-3 hover:bg-cyan-400 hover:text-white transition">
-                        <i class="fa-solid fa-calendar"></i> AGENDAR CITA AHORA
-                    </button>
-                   
-                    <button onclick="mostrarPromoModal()" class="border border-white/60 hover:border-white px-8 py-4 rounded-2xl font-medium transition">
-                        Ver catálogo
-                    </button>
-                </div>
-               
-                <div class="flex items-center gap-8 text-sm">
-                    <div class="flex -space-x-4">
-                        <img src="https://picsum.photos/id/1011/48/48" class="w-8 h-8 rounded-full border-2 border-[#001f3f] object-cover">
-                        <img src="https://picsum.photos/id/201/48/48" class="w-8 h-8 rounded-full border-2 border-[#001f3f] object-cover">
-                        <img src="https://picsum.photos/id/301/48/48" class="w-8 h-8 rounded-full border-2 border-[#001f3f] object-cover">
-                    </div>
-                    <p class="text-white/70">+250 clientes felices este mes</p>
-                </div>
-            </div>
-           
-            <!-- Logo grande hero -->
-            <div class="flex justify-center md:justify-end relative">
-                <div class="w-96 h-96 bg-white/5 backdrop-blur-3xl rounded-[4rem] border border-white/20 flex items-center justify-center shadow-2xl">
-                    <img id="logo-hero"
-                         src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAIAAAACACAMAAAD04JH5AAAAGXRFWHRTb2Z0d2FyZQBBZG9iZSBJbWFnZVJlYWR5ccllPAAAAAZQTFRF////AAAAAAAAp8hHDwAAABhJREFUeNrszQERADAIwKD9/1n2E4YGBgbG/////wMAb/8AAQAAAAAAACH5BAEAAAAALAAAAAAQABAAAAIfjG+gq4jM3IFLJgpswNly/XkcBpIiVaInlLJr9FZWAQA7"
-                         alt="Nextcell Logo"
-                         class="w-80 h-80 object-contain drop-shadow-2xl">
-                </div>
-            </div>
+        <div class="fg">
+          <label>Dispositivo de interés</label>
+          <select id="fd" required>
+            <option value="">Selecciona...</option>
+            <optgroup label="iPhone">
+              <option>iPhone 17 Pro Max</option><option>iPhone 17 Pro</option><option>iPhone 17 Plus</option><option>iPhone 17</option>
+              <option>iPhone 16 Pro Max</option><option>iPhone 16 Pro</option><option>iPhone 16 Plus</option><option>iPhone 16</option>
+              <option>iPhone 15 Pro Max</option><option>iPhone 15 Pro</option><option>iPhone 15 Plus</option><option>iPhone 15</option>
+              <option>iPhone 14 Pro Max</option><option>iPhone 14 Pro</option><option>iPhone 14 Plus</option><option>iPhone 14</option>
+              <option>iPhone 13 Pro Max</option><option>iPhone 13 Pro</option><option>iPhone 13</option><option>iPhone 13 Mini</option>
+              <option>iPhone 12 Pro Max</option><option>iPhone 12 Pro</option><option>iPhone 12</option><option>iPhone 12 Mini</option>
+              <option>iPhone 11 Pro Max</option><option>iPhone 11 Pro</option><option>iPhone 11</option>
+            </optgroup>
+            <optgroup label="MacBook">
+              <option>MacBook Air M3 (15")</option><option>MacBook Air M3 (13")</option>
+              <option>MacBook Air M2</option><option>MacBook Air M1</option>
+              <option>MacBook Pro M4 (16")</option><option>MacBook Pro M4 (14")</option>
+              <option>MacBook Pro M3 (16")</option><option>MacBook Pro M3 (14")</option>
+              <option>MacBook Pro M2</option>
+            </optgroup>
+            <optgroup label="iPad">
+              <option>iPad Pro M4 (13")</option><option>iPad Pro M4 (11")</option>
+              <option>iPad Pro M2 (12.9")</option><option>iPad Pro M2 (11")</option>
+              <option>iPad Air M2 (13")</option><option>iPad Air M2 (11")</option>
+              <option>iPad Mini 7</option><option>iPad Mini 6</option><option>iPad (10 gen)</option>
+            </optgroup>
+          </select>
         </div>
-       
-        <div class="absolute bottom-10 left-1/2 flex flex-col items-center text-white/60 text-xs tracking-widest">
-            <div class="animate-bounce">SCROLL</div>
-            <i class="fa-solid fa-chevron-down mt-2"></i>
+        <div class="frow">
+          <div class="fg"><label>Fecha de visita</label><input type="date" id="fdt" required></div>
+          <div class="fg"><label>Hora aproximada</label>
+            <select id="ft" required>
+              <option value="">Selecciona...</option>
+              <option>8:00 a.m.</option><option>9:00 a.m.</option><option>10:00 a.m.</option>
+              <option>11:00 a.m.</option><option>12:00 p.m.</option><option>1:00 p.m.</option>
+              <option>2:00 p.m.</option><option>3:00 p.m.</option><option>4:00 p.m.</option>
+              <option>5:00 p.m.</option><option>6:00 p.m.</option>
+            </select>
+          </div>
         </div>
-    </section>
+        <div class="fg"><label>Notas (color, capacidad...)</label><textarea id="fnotes" placeholder="Ej: Negro 256GB"></textarea></div>
+        <button type="submit" class="sbtn" id="sbtn">Confirmar cita y recibir WhatsApp 💬</button>
+        <div class="wa-note">💬 Recibirás confirmación instantánea por WhatsApp</div>
+      </form>
+    </div>
+  </div>
+</section>
 
-    <!-- DISPOSITIVOS -->
-    <section id="dispositivos" class="py-24 bg-white text-[#001f3f]">
-        <div class="max-w-7xl mx-auto px-6">
-            <div class="text-center mb-16">
-                <span class="text-cyan-600 font-semibold tracking-widest">CATÁLOGO OFICIAL</span>
-                <h2 class="text-5xl font-bold tail-text mt-3">Todos los dispositivos Apple que tenemos</h2>
-                <p class="mt-4 text-lg text-gray-600">iPhone 11 → iPhone 17 Pro Max • MacBook • iPad (todas las referencias y capacidades disponibles)</p>
-            </div>
-           
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-                <div class="card-hover bg-white border border-gray-100 rounded-3xl overflow-hidden shadow-xl">
-                    <div class="h-64 bg-gradient-to-br from-blue-100 to-cyan-100 flex items-center justify-center p-8">
-                        <img src="https://images.unsplash.com/photo-1592899677977-5c3b705f8c2a?w=800" alt="iPhone" class="drop-shadow-2xl max-h-full">
-                    </div>
-                    <div class="p-8">
-                        <div class="flex justify-between items-center">
-                            <h3 class="text-2xl font-bold">iPhone Series</h3>
-                            <span class="text-xs bg-cyan-100 text-cyan-700 px-3 py-1 rounded-full">11 - 17 Pro Max</span>
-                        </div>
-                        <ul class="mt-6 space-y-3 text-sm">
-                            <li><i class="fa-solid fa-check text-cyan-500"></i> iPhone 11 / 11 Pro / 11 Pro Max</li>
-                            <li><i class="fa-solid fa-check text-cyan-500"></i> iPhone 12 / 12 Pro / 12 Pro Max</li>
-                            <li><i class="fa-solid fa-check text-cyan-500"></i> iPhone 13 / 13 Pro / 13 Pro Max</li>
-                            <li><i class="fa-solid fa-check text-cyan-500"></i> iPhone 14 / 14 Pro / 14 Pro Max</li>
-                            <li><i class="fa-solid fa-check text-cyan-500"></i> iPhone 15 / 15 Pro / 15 Pro Max</li>
-                            <li><i class="fa-solid fa-check text-cyan-500"></i> iPhone 16 / 16 Pro / 16 Pro Max</li>
-                            <li><i class="fa-solid fa-check text-cyan-500"></i> iPhone 17 / 17 Pro / 17 Pro Max</li>
-                        </ul>
-                    </div>
-                </div>
+<section id="ubicacion">
+  <div class="loc-grid ani">
+    <div>
+      <p class="lbl">Encuéntranos</p>
+      <h2 class="stitle">Estamos aquí<br>para ti</h2>
+      <div class="loc-item"><span class="ico">📍</span><div><strong>Centro de Alta Tecnología</strong><br>Ak 15 # 77-05 · Bogotá, Colombia</div></div>
+      <div class="loc-item"><span class="ico">🕐</span><div><strong>Lun–Sáb:</strong> 8:00 a.m. – 7:00 p.m.<br><strong>Dom:</strong> 8:00 a.m. – 6:00 p.m.</div></div>
+      <div class="loc-item"><span class="ico">📱</span><div><a href="tel:+573135987823" style="color:var(--cyan);text-decoration:none">+57 313 598 7823</a><br><a href="tel:+573203104632" style="color:var(--cyan);text-decoration:none">+57 320 310 4632</a></div></div>
+      <div class="social-links">
+        <a href="https://www.tiktok.com/@nextcell_25?_r=1&_t=ZS-94rHbzPbjS3" target="_blank" class="social-btn">🎵 TikTok</a>
+        <a href="https://www.instagram.com/nextcell_25?igsh=N2pveHVxcnZwbHhs" target="_blank" class="social-btn">📸 Instagram</a>
+        <a href="https://www.facebook.com/share/17YYUUsLxy/" target="_blank" class="social-btn">👍 Facebook</a>
+      </div>
+      <a href="https://maps.google.com/?q=Ak+15+%2377-05+Bogota" target="_blank" class="btn-p" style="margin-top:1.6rem;text-decoration:none;display:inline-flex">🗺️ Cómo llegar</a>
+    </div>
+    <div class="map-box">
+      <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3976.17!2d-74.06007!3d4.66431!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8e3f9b!2sCentro+Alta+Tecnologia+Bogota!5e0!3m2!1ses!2sco!4v1" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+    </div>
+  </div>
+</section>
 
-                <!-- iPad y MacBook con imágenes neutras o placeholders -->
-                <div class="card-hover bg-white border border-gray-100 rounded-3xl overflow-hidden shadow-xl">
-                    <div class="h-64 bg-gradient-to-br from-purple-100 to-pink-100 flex items-center justify-center p-8">
-                        <img src="https://images.unsplash.com/photo-1585792180666-f7347c490ee2?w=800" alt="iPad" class="drop-shadow-2xl max-h-full">
-                    </div>
-                    <div class="p-8">
-                        <h3 class="text-2xl font-bold">iPad Series</h3>
-                        <ul class="mt-6 space-y-3 text-sm">
-                            <li><i class="fa-solid fa-check text-cyan-500"></i> iPad Pro 11" / 13" (M4)</li>
-                            <li><i class="fa-solid fa-check text-cyan-500"></i> iPad Air 11" / 13" (M3)</li>
-                            <li><i class="fa-solid fa-check text-cyan-500"></i> iPad 10ª gen</li>
-                            <li><i class="fa-solid fa-check text-cyan-500"></i> iPad mini 6</li>
-                        </ul>
-                    </div>
-                </div>
+<section id="admin">
+  <p class="lbl">Administración</p>
+  <h2 class="stitle">Panel de citas</h2>
+  <p class="ssub" style="margin-bottom:2rem">Visualiza y gestiona todas las citas agendadas.</p>
+  <div class="admin-login-box" id="adminLogin">
+    <div style="font-size:2.8rem;margin-bottom:.6rem">🔐</div>
+    <h3 style="font-family:'Syne',sans-serif;font-size:1.5rem;font-weight:700;margin-bottom:1.2rem">Acceso administrador</h3>
+    <div class="fg" style="text-align:left"><label>Contraseña</label>
+      <input type="password" id="adminPass" placeholder="••••••••" onkeydown="if(event.key==='Enter')doLogin()">
+    </div>
+    <button class="btn-p" style="width:100%;margin-top:.5rem;justify-content:center" onclick="doLogin()">Ingresar</button>
+  </div>
+  <div class="admin-panel" id="adminPanel">
+    <div class="fbar">
+      <input type="date" id="fDate" onchange="renderTbl()">
+      <select id="fStatus" onchange="renderTbl()">
+        <option value="">Todos</option>
+        <option value="pending">Pendiente</option>
+        <option value="done">Asistio</option>
+        <option value="missed">No asistio</option>
+      </select>
+      <input type="text" id="fSearch" placeholder="Buscar nombre o dispositivo..." oninput="renderTbl()" style="min-width:200px">
+      <button class="btn-o" onclick="doExport()" style="margin-left:auto">📥 CSV</button>
+    </div>
+    <div class="apt-wrap">
+      <table>
+        <thead><tr><th>#</th><th>Nombre</th><th>WhatsApp</th><th>Dispositivo</th><th>Fecha</th><th>Hora</th><th>Notas</th><th>Estado</th><th>Acciones</th></tr></thead>
+        <tbody id="tBody"><tr><td colspan="9" style="text-align:center;color:var(--g600);padding:3rem;font-family:'Syne',sans-serif">Sin citas aun ✦</td></tr></tbody>
+      </table>
+    </div>
+  </div>
+</section>
 
-                <div class="card-hover bg-white border border-gray-100 rounded-3xl overflow-hidden shadow-xl">
-                    <div class="h-64 bg-gradient-to-br from-gray-100 to-slate-200 flex items-center justify-center p-8">
-                        <img src="https://images.unsplash.com/photo-1517336714731-489689fd1ca8?w=800" alt="MacBook" class="drop-shadow-2xl max-h-full">
-                    </div>
-                    <div class="p-8">
-                        <h3 class="text-2xl font-bold">MacBook Series</h3>
-                        <ul class="mt-6 space-y-3 text-sm">
-                            <li><i class="fa-solid fa-check text-cyan-500"></i> MacBook Air M3 13" / 15"</li>
-                            <li><i class="fa-solid fa-check text-cyan-500"></i> MacBook Pro 14" / 16" M4 / M4 Pro / M4 Max</li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
-           
-            <div class="text-center mt-12 text-xs text-gray-500">
-                ★ Más de 80 referencias disponibles en stock ★
-            </div>
-        </div>
-    </section>
+<footer>
+  <div class="flogo">next<span>cell</span></div>
+  <div>📍 Ak 15 # 77-05 · Centro de Alta Tecnología · Bogotá</div>
+  <div class="flinks">
+    <a href="#dispositivos">Catálogo</a>
+    <a href="#agendar">Agendar</a>
+    <a href="#ubicacion">Mapa</a>
+  </div>
+  <div>© 2025 Nextcell</div>
+</footer>
 
-    <!-- FORMULARIO AGENDAR -->
-    <section id="agendar" class="py-24 bg-[#001f3f]">
-        <div class="max-w-3xl mx-auto px-6 relative">
-            <div id="loading">
-                <div class="animate-spin rounded-full h-16 w-16 border-t-4 border-cyan-400"></div>
-            </div>
+<div class="overlay" id="modal">
+  <div class="modal-box">
+    <div class="mico">🎉</div>
+    <h2>Cita agendada!</h2>
+    <p>Tu cita ha sido registrada. Abriendo WhatsApp con tu confirmacion...</p>
+    <div class="mdetail" id="mDetail"></div>
+    <button class="btn-p" style="width:100%;justify-content:center" onclick="closeModal()">Perfecto, gracias!</button>
+  </div>
+</div>
 
-            <div class="bg-white/10 backdrop-blur-3xl rounded-3xl p-10 border border-white/20">
-                <h2 class="text-4xl font-bold text-center mb-8">Agenda tu cita</h2>
-                <p class="text-center text-white/70 mb-10">Elige fecha y hora • Te enviaremos confirmación por WhatsApp</p>
-               
-                <form id="bookingForm" onsubmit="handleSubmit(event)" class="space-y-6">
-                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                        <div>
-                            <label class="block text-sm font-medium mb-2">Nombre completo</label>
-                            <input id="nombre" type="text" required class="w-full bg-white/10 border border-white/30 rounded-2xl px-5 py-4 focus:outline-none focus:border-cyan-400 text-white placeholder:text-white/60">
-                        </div>
-                        <div>
-                            <label class="block text-sm font-medium mb-2">Teléfono (WhatsApp)</label>
-                            <input id="telefono" type="tel" required pattern="^(\+57|0)?[1-9][0-9]{9}$" placeholder="+57 3XX XXX XXXX" class="w-full bg-white/10 border border-white/30 rounded-2xl px-5 py-4 focus:outline-none focus:border-cyan-400 text-white placeholder:text-white/60">
-                        </div>
-                    </div>
-                   
-                    <div>
-                        <label class="block text-sm font-medium mb-2">Dispositivo que vienes a retirar</label>
-                        <select id="dispositivo" required class="w-full bg-white/10 border border-white/30 rounded-2xl px-5 py-4 focus:outline-none focus:border-cyan-400 text-white">
-                            <option value="">Selecciona...</option>
-                            <optgroup label="iPhone">
-                                <option>iPhone 11</option><option>iPhone 11 Pro</option><option>iPhone 11 Pro Max</option>
-                                <option>iPhone 12 series</option><option>iPhone 13 series</option><option>iPhone 14 series</option>
-                                <option>iPhone 15 series</option><option>iPhone 16 series</option><option>iPhone 17 Pro Max</option>
-                            </optgroup>
-                            <optgroup label="iPad">
-                                <option>iPad Pro 11" / 13"</option><option>iPad Air M3</option><option>iPad 10ª gen</option>
-                            </optgroup>
-                            <optgroup label="MacBook">
-                                <option>MacBook Air M3</option><option>MacBook Pro 14" M4</option><option>MacBook Pro 16" M4 Max</option>
-                            </optgroup>
-                        </select>
-                    </div>
-                   
-                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                        <div>
-                            <label class="block text-sm font-medium mb-2">Fecha deseada</label>
-                            <input id="fecha" type="date" required min="2026-03-21" class="w-full bg-white/10 border border-white/30 rounded-2xl px-5 py-4 focus:outline-none focus:border-cyan-400 text-white">
-                        </div>
-                        <div>
-                            <label class="block text-sm font-medium mb-2">Hora</label>
-                            <select id="hora" required class="w-full bg-white/10 border border-white/30 rounded-2xl px-5 py-4 focus:outline-none focus:border-cyan-400 text-white">
-                                <option value="">Selecciona hora</option>
-                                <option>08:00</option><option>09:00</option><option>10:00</option>
-                                <option>11:00</option><option>12:00</option><option>13:00</option>
-                                <option>14:00</option><option>15:00</option><option>16:00</option>
-                                <option>17:00</option><option>18:00</option>
-                            </select>
-                        </div>
-                    </div>
-                   
-                    <div>
-                        <label class="block text-sm font-medium mb-2">Mensaje adicional (opcional)</label>
-                        <textarea id="mensaje" rows="3" class="w-full bg-white/10 border border-white/30 rounded-2xl px-5 py-4 focus:outline-none focus:border-cyan-400 text-white"></textarea>
-                    </div>
-                   
-                    <button type="submit" id="submitBtn" class="w-full bg-gradient-to-r from-cyan-400 to-blue-600 py-6 rounded-2xl font-semibold text-lg tracking-wider hover:brightness-110 transition">
-                        CONFIRMAR CITA • RECIBE CONFIRMACIÓN EN WHATSAPP
-                    </button>
-                </form>
-            </div>
-        </div>
-    </section>
+<div class="popup-overlay" id="promoPopup">
+  <div class="popup-box">
+    <button class="popup-close" onclick="closePopup()">x</button>
+    <div style="font-size:2.6rem;margin-bottom:.8rem">📱</div>
+    <h3>No pierdas la oportunidad de tu <span>nuevo celular!</span></h3>
+    <p>Tenemos todos los modelos desde iPhone 11 hasta el 17 Pro Max. Agenda tu cita ahora y ven a recogerlo hoy mismo.</p>
+    <button class="btn-p popup-pulse" style="width:100%;justify-content:center" onclick="closePopupAndScroll()">Agendar mi cita ahora</button>
+    <p style="font-size:.72rem;color:var(--g600);margin-top:.8rem;cursor:pointer" onclick="closePopup()">Quizas despues</p>
+  </div>
+</div>
 
-    <!-- Resto de secciones (horarios, ubicación, footer, modales) se mantienen iguales -->
-    <!-- ... copia aquí el resto del HTML original desde <section id="horarios"> hasta el final ... -->
+<script>
+const WA1='573135987823';
+const WA2='573203104632';
+const ADMIN_PWD='Cristiancell2026';
+const SHEET_URL='https://script.google.com/macros/s/AKfycbz0jKa4bhJXSi6oIxaVGoG31kCESbFnV_ft2XPGuwBcvclUkm-UMsD3vsvR_0MK3KLZ/exec';
+let allApts=JSON.parse(localStorage.getItem('nc_apts')||'[]');
 
-    <script>
-        const STORAGE_KEY = 'nextcell_reservas';
-        const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbz0jKa4bhJXSi6oIxaVGoG31kCESbFnV_ft2XPGuwBcvclUkm-UMsD3vsvR_0MK3KLZ/exec';
+function saveLocal(){localStorage.setItem('nc_apts',JSON.stringify(allApts))}
 
-        function cargarReservas() {
-            return JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
-        }
+async function saveToSheet(apt){
+  if(!SHEET_URL)return;
+  try{await fetch(SHEET_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'application/json'},body:JSON.stringify(apt)})}
+  catch(e){console.log('Sheet error:',e)}
+}
 
-        function guardarReservas(reservas) {
-            localStorage.setItem(STORAGE_KEY, JSON.stringify(reservas));
-        }
+function showTab(id,btn){
+  document.querySelectorAll('.dpanel').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.dtab').forEach(b=>b.classList.remove('active'));
+  document.getElementById('tab-'+id).classList.add('active');
+  btn.classList.add('active');
+}
 
-        async function handleSubmit(e) {
-            e.preventDefault();
-            const submitBtn = document.getElementById('submitBtn');
-            const loading = document.getElementById('loading');
-            submitBtn.disabled = true;
-            loading.style.display = 'flex';
+document.getElementById('fdt').min=new Date().toISOString().split('T')[0];
 
-            const data = {
-                nombre: document.getElementById('nombre').value.trim(),
-                telefono: document.getElementById('telefono').value.trim(),
-                dispositivo: document.getElementById('dispositivo').value,
-                fecha: document.getElementById('fecha').value,
-                hora: document.getElementById('hora').value,
-                mensaje: document.getElementById('mensaje').value.trim() || 'Sin mensaje',
-                origen: 'web-nextcell',
-                timestamp: new Date().toISOString()
-            };
+function fmt(d){
+  if(!d)return'';
+  const[y,m,day]=d.split('-');
+  const M=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+  return `${parseInt(day)} de ${M[parseInt(m)-1]} de ${y}`;
+}
 
-            // Guardar en localStorage (respaldo)
-            let reservas = cargarReservas();
-            reservas.unshift({ ...data, id: Date.now(), estado: 'Pendiente' });
-            guardarReservas(reservas);
+async function handleSubmit(e){
+  e.preventDefault();
+  const btn=document.getElementById('sbtn');
+  btn.textContent='Guardando...';btn.disabled=true;
+  const name=document.getElementById('fn').value.trim();
+  const phone=document.getElementById('fp').value.trim();
+  const device=document.getElementById('fd').value;
+  const date=document.getElementById('fdt').value;
+  const time=document.getElementById('ft').value;
+  const notes=document.getElementById('fnotes').value.trim();
+  const id=Date.now();
+  const apt={id,name,phone,device,date,time,notes,status:'pending',created:new Date().toISOString()};
+  allApts.push(apt);saveLocal();
+  await saveToSheet(apt);
+  const cp=phone.replace(/\D/g,'');
+  const fp2=cp.startsWith('57')?cp:'57'+cp;
+  const msgClient=encodeURIComponent(
+    'Cita agendada! - Nextcell\n\n'+
+    'Hola '+name+'\n\nTu cita esta confirmada:\n\n'+
+    'Dispositivo: '+device+'\n'+
+    'Fecha: '+fmt(date)+'\n'+
+    'Hora: '+time+'\n'+
+    'Donde: Centro de Alta Tecnologia, Ak 15 # 77-05, Bogota\n\n'+
+    (notes?'Nota: '+notes+'\n\n':'')+
+    'Te esperamos!\n\nHorario: Lun-Sab 8-7 | Dom 8-6'
+  );
+  const msgStore=encodeURIComponent(
+    'Nueva cita - Nextcell\n\n'+
+    'Cliente: '+name+'\n'+
+    'WhatsApp: '+phone+'\n'+
+    'Dispositivo: '+device+'\n'+
+    'Fecha: '+fmt(date)+'\n'+
+    'Hora: '+time+'\n'+
+    (notes?'Nota: '+notes+'\n':'')
+  );
+  document.getElementById('mDetail').innerHTML=
+    '<strong>Nombre:</strong> '+name+'<br>'+
+    '<strong>Dispositivo:</strong> '+device+'<br>'+
+    '<strong>Fecha:</strong> '+fmt(date)+' - '+time+'<br>'+
+    '<strong>WhatsApp:</strong> '+phone;
+  document.getElementById('modal').classList.add('open');
+  setTimeout(()=>window.open('https://wa.me/'+WA1+'?text='+msgStore,'_blank'),600);
+  setTimeout(()=>window.open('https://wa.me/'+fp2+'?text='+msgClient,'_blank'),1600);
+  e.target.reset();
+  btn.textContent='Confirmar cita y recibir WhatsApp';
+  btn.disabled=false;
+}
 
-            try {
-                // Enviar a Google Sheets
-                const response = await fetch(GOOGLE_SCRIPT_URL, {
-                    method: 'POST',
-                    mode: 'no-cors', // importante para Google Apps Script
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify(data)
-                });
+function closeModal(){document.getElementById('modal').classList.remove('open')}
+document.getElementById('modal').addEventListener('click',function(e){if(e.target===this)closeModal()});
 
-                // Como no-cors no da response real, asumimos éxito si no hay error en fetch
-                mostrarNotificacion('✅ Cita guardada y enviada correctamente', 'green');
+function closePopup(){document.getElementById('promoPopup').classList.remove('open')}
+function closePopupAndScroll(){closePopup();document.getElementById('agendar').scrollIntoView({behavior:'smooth'})}
+setTimeout(()=>{
+  if(!sessionStorage.getItem('pp')){
+    document.getElementById('promoPopup').classList.add('open');
+    sessionStorage.setItem('pp','1');
+  }
+},8000);
 
-                // Enviar por WhatsApp
-                const texto = encodeURIComponent(
-                    `✅ *Cita agendada en Nextcell!*\n\n` +
-                    `Nombre: ${data.nombre}\n` +
-                    `Dispositivo: ${data.dispositivo}\n` +
-                    `Fecha: ${data.fecha} ${data.hora}\n` +
-                    `Teléfono: ${data.telefono}\n` +
-                    `Mensaje: ${data.mensaje}\n\n` +
-                    `¡Te esperamos! 📍 AK 15 #77-05`
-                );
-                window.open(`https://wa.me/573135987823?text=${texto}`, '_blank');
+function doLogin(){
+  const pass=document.getElementById('adminPass').value;
+  if(pass===ADMIN_PWD){
+    document.getElementById('adminLogin').style.display='none';
+    document.getElementById('adminPanel').style.display='block';
+    renderTbl();
+  }else{
+    const inp=document.getElementById('adminPass');
+    inp.style.borderColor='#ff4757';inp.value='';
+    inp.placeholder='Contrasena incorrecta';
+    setTimeout(()=>{inp.style.borderColor='';inp.placeholder='........'},2000);
+  }
+}
 
-                e.target.reset();
-                setTimeout(mostrarPromoModal, 800);
+function renderTbl(){
+  const df=document.getElementById('fDate').value;
+  const sf=document.getElementById('fStatus').value;
+  const q=document.getElementById('fSearch').value.toLowerCase();
+  let rows=allApts.filter(a=>{
+    if(df&&a.date!==df)return false;
+    if(sf&&a.status!==sf)return false;
+    if(q&&!a.name?.toLowerCase().includes(q)&&!a.device?.toLowerCase().includes(q))return false;
+    return true;
+  }).sort((a,b)=>(a.date||'').localeCompare(b.date||'')||(a.time||'').localeCompare(b.time||''));
+  const tb=document.getElementById('tBody');
+  if(!rows.length){tb.innerHTML='<tr><td colspan="9" style="text-align:center;color:var(--g600);padding:2.5rem">Sin citas</td></tr>';return}
+  const bm={pending:'bp',done:'bd',missed:'bm'};
+  const lm={pending:'Pendiente',done:'Asistio',missed:'No asistio'};
+  tb.innerHTML=rows.map((a,i)=>{
+    const cl=(a.phone||'').replace(/\D/g,'');
+    const fp=cl.startsWith('57')?cl:'57'+cl;
+    const rtk=encodeURIComponent('Nextcell\n\nHola '+a.name+'!\n\nNotamos que no pudiste pasar por tu '+a.device+' el '+fmt(a.date)+'.\n\nQuieres agendar de nuevo? Con gusto te atendemos\n\nAk 15 # 77-05 Centro Alta Tecnologia');
+    return '<tr><td style="color:var(--g600)">'+(i+1)+'</td><td><strong>'+a.name+'</strong></td><td><a href="tel:+'+fp+'" style="color:var(--cyan);text-decoration:none">'+a.phone+'</a></td><td>'+a.device+'</td><td>'+fmt(a.date)+'</td><td>'+a.time+'</td><td style="font-size:.75rem;max-width:100px">'+(a.notes||'--')+'</td><td><span class="bdg '+(bm[a.status]||'bp')+'">'+(lm[a.status]||'Pendiente')+'</span></td><td style="white-space:nowrap"><button class="wabtn" onclick="window.open(\'https://wa.me/'+fp+'?text='+rtk+'\',\'_blank\')">WA</button>'+(a.status!=='done'?'<button class="mkbtn" onclick="mark('+a.id+',\'done\')">V</button>':'')+(a.status!=='missed'?'<button class="mkbtn" onclick="mark('+a.id+',\'missed\')">X</button>':'')+'</td></tr>';
+  }).join('');
+}
 
-            } catch (err) {
-                console.error(err);
-                mostrarNotificacion('❌ Error al guardar la cita. Intenta de nuevo.', 'red');
-            } finally {
-                submitBtn.disabled = false;
-                loading.style.display = 'none';
-            }
-        }
+function mark(id,s){const a=allApts.find(x=>x.id===id);if(a){a.status=s;saveLocal();renderTbl();}}
 
-        function mostrarNotificacion(mensaje, color = 'green') {
-            const notif = document.createElement('div');
-            notif.className = `fixed bottom-6 left-1/2 -translate-x-1/2 bg-${color}-600 text-white px-8 py-4 rounded-2xl shadow-2xl flex items-center gap-3 z-50`;
-            notif.innerHTML = mensaje;
-            document.body.appendChild(notif);
-            setTimeout(() => notif.remove(), 5000);
-        }
+function doExport(){
+  const h=['Nombre','WhatsApp','Dispositivo','Fecha','Hora','Notas','Estado','Creado'];
+  const r=allApts.map(a=>[a.name,a.phone,a.device,a.date,a.time,a.notes||'',a.status,a.created]);
+  const csv=[h,...r].map(row=>row.map(c=>'"'+c+'"').join(',')).join('\n');
+  const blob=new Blob(['\uFEFF'+csv],{type:'text/csv;charset=utf-8'});
+  const url=URL.createObjectURL(blob);
+  const l=document.createElement('a');l.href=url;l.download='citas-nextcell.csv';l.click();
+}
 
-        // Mantén las funciones de admin, promo, scroll, etc. del código original
-        // ... (mostrarAdmin, renderTable, cambiarEstado, mostrarPromoModal, etc.)
+const obs=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in')});},{threshold:.1});
+document.querySelectorAll('.ani').forEach(el=>obs.observe(el));
+</script>
 
-        window.onload = function() {
-            // Logo ya está en base64 arriba
-            console.log('%cNextcell Landing listo ✅\nAdmin pass: Cristiancell2026\nReservas se guardan en Google Sheets + localStorage', 'color:#00bfff; font-size:14px');
-        };
-    </script>
+<!--
+INSTRUCCIONES: CONECTAR CON GOOGLE SHEETS
+==========================================
+1. Crea un Google Sheet en blanco en https://sheets.google.com
+   Nombrado "Citas Nextcell"
+
+2. Fila 1 (encabezados):
+   A1: ID  B1: Nombre  C1: WhatsApp  D1: Dispositivo
+   E1: Fecha  F1: Hora  G1: Notas  H1: Estado  I1: Creado
+
+3. Menu: Extensiones > Apps Script
+   Borra todo y pega:
+
+function doPost(e) {
+  var sheet = SpreadsheetApp.getActiveSpreadsheet().getActiveSheet();
+  var data = JSON.parse(e.postData.contents);
+  sheet.appendRow([data.id, data.name, data.phone, data.device,
+    data.date, data.time, data.notes||'', data.status||'pending', data.created]);
+  return ContentService.createTextOutput(JSON.stringify({ok:true}))
+    .setMimeType(ContentService.MimeType.JSON);
+}
+
+4. Guardar > Implementar > Nueva implementacion
+   Tipo: Aplicacion web
+   Ejecutar como: Yo
+   Acceso: Cualquier usuario
+   > Implementar > Copiar URL
+
+5. En este HTML busca:
+   const SHEET_URL = '';
+   Y cambia a:
+   const SHEET_URL = 'https://script.google.com/macros/s/TU_URL/exec';
+
+Listo! Cada cita aparece en tiempo real en tu Google Sheet.
+-->
 </body>
 </html>
